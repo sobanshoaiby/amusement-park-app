@@ -1,0 +1,26 @@
+<header class="header">
+  <div class="container nav-container">
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">🎡</span>
+      <span class="text-gradient">ThrillPeak</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+          class="nav-link">Home</a></li>
+      <li><a routerLink="/rides" routerLinkActive="active" class="nav-link">Attractions</a></li>
+      <li><a routerLink="/tickets" routerLinkActive="active" class="nav-link">Tickets</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a routerLink="/checkout" class="cart-btn" aria-label="Cart">
+        🛒
+        @if (booking.totalItems() > 0) {
+        <span class="cart-badge">{{ booking.totalItems() }}</span>
+        }
+      </a>
+      <a routerLink="/tickets" class="btn btn-primary">Book Now</a>
+      <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>

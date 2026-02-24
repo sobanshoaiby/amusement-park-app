@@ -1,0 +1,27 @@
+@if (ride) {
+<div class="card ride-card">
+    <div class="ride-img-wrapper">
+        <img [src]="ride.image" [alt]="ride.name" class="ride-img" loading="lazy" />
+        <div class="ride-overlay">
+            <span class="ride-emoji">{{ ride.emoji }}</span>
+        </div>
+        <span class="thrill-badge" [style.background]="getThrillColor() + '22'" [style.color]="getThrillColor()"
+            [style.borderColor]="getThrillColor()">
+            {{ ride.thrillLevel }}
+        </span>
+        @if (ride.badge) {
+        <span class="feature-badge">{{ ride.badge }}</span>
+        }
+    </div>
+    <div class="ride-body">
+        <span class="ride-category">{{ ride.category }}</span>
+        <h3 class="ride-name">{{ ride.name }}</h3>
+        <p class="ride-desc">{{ ride.description }}</p>
+        <div class="ride-meta">
+            <span class="ride-meta-item">📏 {{ ride.height }}</span>
+            <span class="ride-meta-item">⏱ {{ ride.duration }}</span>
+        </div>
+        <a routerLink="/tickets" class="btn btn-primary ride-btn">Book Now</a>
+    </div>
+</div>
+}

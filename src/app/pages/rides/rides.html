@@ -1,0 +1,35 @@
+<div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="container page-header-content">
+        <span class="section-tag">Explore</span>
+        <h1>All <span class="text-gradient">Attractions</span></h1>
+        <p>Discover {{ allRides.length }} incredible rides and experiences at ThrillPeak</p>
+    </div>
+</div>
+
+<section class="rides-page">
+    <div class="container">
+        <!-- Filters -->
+        <div class="filter-bar">
+            @for (filter of filters; track filter) {
+            <button class="filter-btn" [class.active]="activeFilter() === filter" (click)="setFilter(filter)">
+                {{ filter }}
+            </button>
+            }
+        </div>
+
+        <!-- Rides Grid -->
+        @if (filteredRides.length > 0) {
+        <div class="rides-grid">
+            @for (ride of filteredRides; track ride.id) {
+            <app-ride-card [ride]="ride"></app-ride-card>
+            }
+        </div>
+        } @else {
+        <div class="empty-state">
+            <span>🎠</span>
+            <p>No rides found in this category.</p>
+        </div>
+        }
+    </div>
+</section>

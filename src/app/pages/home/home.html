@@ -1,0 +1,77 @@
+<app-hero></app-hero>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container stats-grid">
+        @for (stat of stats; track stat.label) {
+        <div class="stat-card">
+            <span class="stat-emoji">{{ stat.emoji }}</span>
+            <div class="stat-value text-gradient">{{ stat.value }}</div>
+            <div class="stat-label">{{ stat.label }}</div>
+        </div>
+        }
+    </div>
+</section>
+
+<!-- Featured Rides Section -->
+<section class="section featured-rides">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Top Attractions</span>
+            <h2>Featured <span class="text-gradient">Rides</span></h2>
+            <p class="section-sub">Get your heart racing with our most popular attractions</p>
+        </div>
+        <div class="rides-grid">
+            @for (ride of featuredRides; track ride.id) {
+            <app-ride-card [ride]="ride"></app-ride-card>
+            }
+        </div>
+        <div class="section-footer">
+            <a routerLink="/rides" class="btn btn-secondary">View All Attractions →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Why ThrillPeak Section -->
+<section class="section why-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Why Choose <span class="text-gradient">ThrillPeak?</span></h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">🔒</div>
+                <h3>Safety First</h3>
+                <p>All rides undergo rigorous daily safety inspections by certified engineers. Your safety is our top
+                    priority.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">🎉</div>
+                <h3>Non-Stop Fun</h3>
+                <p>From thrill rides to family shows, live entertainment, and seasonal events — there's always something
+                    happening!</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">🍔</div>
+                <h3>World-Class Dining</h3>
+                <p>Enjoy 20+ food outlets offering international cuisines, snacks, and exclusive parkside dining
+                    experiences.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">📱</div>
+                <h3>Easy Booking</h3>
+                <p>Book your tickets in seconds with our streamlined online system. Skip the queues and jump straight to
+                    the fun!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="cta-section">
+    <div class="container cta-content">
+        <h2>Ready for the <span class="text-gradient">Adventure?</span></h2>
+        <p>Book your tickets today and save 20% on family packages!</p>
+        <a routerLink="/tickets" class="btn btn-primary btn-lg">Get Tickets Now 🎟️</a>
+    </div>
+</section>

@@ -1,0 +1,114 @@
+.ride-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.ride-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.ride-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.ride-card:hover .ride-img {
+    transform: scale(1.08);
+}
+
+.ride-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 60%);
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.ride-card:hover .ride-overlay {
+    opacity: 1;
+}
+
+.ride-emoji {
+    font-size: 2.5rem;
+}
+
+.thrill-badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.feature-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: rgba(10, 10, 26, 0.8);
+    backdrop-filter: blur(4px);
+    color: var(--text-main);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid var(--border-subtle);
+}
+
+.ride-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.ride-category {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+}
+
+.ride-name {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.ride-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    flex: 1;
+}
+
+.ride-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.ride-meta-item {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.ride-btn {
+    width: 100%;
+    text-align: center;
+}

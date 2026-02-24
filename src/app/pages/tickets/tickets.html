@@ -1,0 +1,95 @@
+<div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="container page-header-content">
+        <span class="section-tag">Book Now</span>
+        <h1>Get Your <span class="text-gradient">Tickets</span></h1>
+        <p>Select your date and ticket types to get started</p>
+    </div>
+</div>
+
+<section class="tickets-page">
+    <div class="container tickets-layout">
+
+        <!-- Left: Selector -->
+        <div class="ticket-selector">
+            <!-- Date Picker -->
+            <div class="card selector-card">
+                <h3>📅 Select Visit Date</h3>
+                <input type="date" class="date-input" [min]="minDate" [(ngModel)]="selectedDate" />
+                @if (!selectedDate()) {
+                <p class="field-hint">Please select a date to continue.</p>
+                }
+            </div>
+
+            <!-- Ticket Types -->
+            <div class="card selector-card">
+                <h3>🎟️ Choose Tickets</h3>
+                <div class="ticket-types">
+                    @for (ticket of ticketTypes; track ticket.id) {
+                    <div class="ticket-type-row">
+                        <div class="ticket-info">
+                            <span class="ticket-emoji">{{ ticket.emoji }}</span>
+                            <div>
+                                <div class="ticket-name">{{ ticket.name }}</div>
+                                <div class="ticket-desc">{{ ticket.description }}</div>
+                            </div>
+                        </div>
+                        <div class="ticket-price-qty">
+                            <span class="ticket-price">${{ ticket.price }}</span>
+                            <div class="qty-control">
+                                <button class="qty-btn" (click)="decrement(ticket.id)">−</button>
+                                <span class="qty-val">{{ quantities()[ticket.id] || 0 }}</span>
+                                <button class="qty-btn" (click)="increment(ticket.id)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Summary -->
+        <div class="order-summary">
+            <div class="card summary-card">
+                <h3>Order Summary</h3>
+
+                @if (selectedDate()) {
+                <p class="summary-date">📅 {{ selectedDate() }}</p>
+                }
+
+                <div class="summary-items">
+                    @for (ticket of ticketTypes; track ticket.id) {
+                    @if ((quantities()[ticket.id] || 0) > 0) {
+                    <div class="summary-item">
+                        <span>{{ ticket.name }} × {{ quantities()[ticket.id] }}</span>
+                        <span>${{ ticket.price * quantities()[ticket.id] }}</span>
+                    </div>
+                    }
+                    }
+                    @if (totalTickets === 0) {
+                    <p class="no-items">No tickets selected yet.</p>
+                    }
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span class="total-price text-gradient">${{ subtotal }}</span>
+                </div>
+
+                <button class="btn btn-primary add-cart-btn" [disabled]="!selectedDate() || totalTickets === 0"
+                    (click)="addAllToCart()" routerLink="/checkout">
+                    Add to Cart & Checkout →
+                </button>
+
+                <div class="summary-features">
+                    <span>✅ Instant confirmation</span>
+                    <span>✅ Free cancellation (48hr)</span>
+                    <span>✅ Secure payment</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
